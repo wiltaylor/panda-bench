@@ -1,12 +1,12 @@
 {
  "name": "Panda Bench",
  "about": "Each contestant builds one game as a web page, in a container with web tools and a headless browser. There is no judge: the operator plays the results and ranks them.",
- "made": "2026-11-25",
+ "made": "2026-12-02",
  "tasks": [
   {
    "title": "Pandas and pineapples",
    "prompt": "Please create a clone of minecraft in a web page that has pandas throwing pineapples at you. You should be able to place and break blocks. You should also be able to use tools to help you defend yourself against the pandas.\nI expect this game to have controls that are usable on desktop and also usable on a mobile device. I expect you to put the results into the ./web folder in your dev container.",
-   "ranked": 15,
+   "ranked": 16,
    "games": [
     {
      "id": 16,
@@ -262,6 +262,23 @@
      "dislikes": 0,
      "bytes": 19389,
      "thumb": "thumbs/17.jpg"
+    },
+    {
+     "id": 21,
+     "path": "games/21/index.html",
+     "model": "amazon/ergo-1.0",
+     "harness": "pi",
+     "run": 11,
+     "date": "2026-12-02",
+     "status": "done",
+     "seconds": 760.2,
+     "tokens_in": null,
+     "tokens_out": null,
+     "place": 16,
+     "likes": 0,
+     "dislikes": 0,
+     "bytes": 549435,
+     "thumb": "thumbs/21.jpg"
     }
    ]
   }

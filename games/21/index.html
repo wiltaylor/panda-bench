@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#17251b" />
+  <title>Pandacraft — Build. Mine. Defend.</title>
+  <link rel="stylesheet" href="./game.css">
+</head>
+<body>
+  <main id="game">
+    <div id="viewport"></div>
+    <div id="damageFlash"></div>
+    <div id="hud" class="is-hidden">
+      <div class="status-card">
+        <div class="mini-brand">PANDA<span>CRAFT</span></div>
+        <div class="health-row">
+          <span class="heart">♥</span>
+          <div class="health-track"><div id="healthFill"></div></div>
+          <span id="healthText">100</span>
+        </div>
+        <div id="toolName" class="tool-name">Iron Sword</div>
+      </div>
+
+      <div class="wave-card">
+        <span class="wave-label">WAVE</span>
+        <strong id="waveNumber">1</strong>
+        <span class="wave-divider"></span>
+        <span id="enemyCount">0 pandas</span>
+      </div>
+
+      <div class="top-actions">
+        <button id="soundButton" class="icon-button" aria-label="Mute sound" title="Sound">♪</button>
+        <button id="pauseButton" class="icon-button" aria-label="Pause game" title="Pause">Ⅱ</button>
+      </div>
+
+      <div id="crosshair" aria-hidden="true"><i></i><b></b></div>
+      <div id="targetLabel"></div>
+      <div id="breakProgress"><i></i></div>
+      <div id="hint">Left click to mine · Right click to place</div>
+      <div id="messageFeed"></div>
+      <div id="waveBanner"><strong id="waveTitle">WAVE 1</strong><span id="waveSubtitle">The pandas are coming</span></div>
+      <div id="hotbar" aria-label="Tools and blocks"></div>
+
+      <div id="touchControls">
+        <div id="joystick" aria-label="Movement joystick"><div id="joystickKnob"></div></div>
+        <div class="touch-actions">
+          <button id="jumpButton" class="touch-button jump">JUMP</button>
+          <button id="placeButton" class="touch-button place"><span>＋</span>PLACE</button>
+          <button id="primaryButton" class="touch-button primary"><span id="primaryIcon">⛏</span><b id="primaryLabel">MINE</b></button>
+        </div>
+      </div>
+    </div>
+
+    <section id="startScreen" class="screen">
+      <div class="menu-card">
+        <div class="eyebrow">A TINY VOXEL SURVIVAL GAME</div>
+        <h1>PANDA<span>CRAFT</span></h1>
+        <p class="tagline">Build. Mine. Defend yourself from the world’s angriest pandas.</p>
+        <button id="playButton" class="primary-button" disabled>BUILDING WORLD…</button>
+        <div class="controls-grid">
+          <div class="control-card desktop-only">
+            <b>DESKTOP</b>
+            <span><kbd>WASD</kbd> Move · <kbd>Space</kbd> Jump</span>
+            <span><kbd>Mouse</kbd> Look · <kbd>Shift</kbd> Sprint</span>
+            <span><kbd>Left click</kbd> Mine / attack</span>
+            <span><kbd>Right click</kbd> Place block</span>
+            <span><kbd>1–0</kbd> / <kbd>Wheel</kbd> Choose item</span>
+          </div>
+          <div class="control-card touch-only">
+            <b>TOUCH</b>
+            <span>Left stick to move, drag the view to look</span>
+            <span><b>MINE</b> breaks blocks and attacks</span>
+            <span><b>PLACE</b> builds with the selected block</span>
+            <span>Tap the hotbar to choose tools and blocks</span>
+          </div>
+          <div class="control-card">
+            <b>SURVIVAL TIP</b>
+            <span>Build a wall to block pineapples. Use a sword up close or the seed sling from afar. Pickaxes and axes mine their blocks faster.</span>
+          </div>
+        </div>
+        <p class="footer-note">No downloads. No pandas were harmed in the making of this game.</p>
+      </div>
+    </section>
+
+    <section id="pauseScreen" class="screen is-hidden">
+      <div class="small-card">
+        <div class="eyebrow">TAKE A BREATH</div>
+        <h2>PAUSED</h2>
+        <p>The pandas will wait. Surprisingly polite of them.</p>
+        <button id="resumeButton" class="primary-button">BACK TO THE FIGHT</button>
+      </div>
+    </section>
+
+    <section id="deathScreen" class="screen is-hidden">
+      <div class="small-card">
+        <div class="eyebrow">BONKED BY A PINEAPPLE</div>
+        <h2>YOU WERE FRUITED</h2>
+        <p id="deathStats">You reached wave 1.</p>
+        <button id="respawnButton" class="primary-button">RESPAWN</button>
+      </div>
+    </section>
+  </main>
+  <script src="./game.js"></script>
+</body>
+</html>
