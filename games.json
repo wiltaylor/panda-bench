@@ -1,12 +1,12 @@
 {
  "name": "Panda Bench",
  "about": "Each contestant builds one game as a web page, in a container with web tools and a headless browser. There is no judge: the operator plays the results and ranks them.",
- "made": "2026-12-02",
+ "made": "2026-12-05",
  "tasks": [
   {
    "title": "Pandas and pineapples",
    "prompt": "Please create a clone of minecraft in a web page that has pandas throwing pineapples at you. You should be able to place and break blocks. You should also be able to use tools to help you defend yourself against the pandas.\nI expect this game to have controls that are usable on desktop and also usable on a mobile device. I expect you to put the results into the ./web folder in your dev container.",
-   "ranked": 16,
+   "ranked": 18,
    "games": [
     {
      "id": 16,
@@ -247,6 +247,23 @@
      "thumb": "thumbs/3.jpg"
     },
     {
+     "id": 24,
+     "path": "games/24/index.html",
+     "model": "qwen/qwen4-35b-a3b",
+     "harness": "pi",
+     "run": 13,
+     "date": "2026-12-05",
+     "status": "done",
+     "seconds": 585.3,
+     "tokens_in": null,
+     "tokens_out": null,
+     "place": 15,
+     "likes": 0,
+     "dislikes": 0,
+     "bytes": 704963,
+     "thumb": "thumbs/24.jpg"
+    },
+    {
      "id": 17,
      "path": "games/17/index.html",
      "model": "gpt-6.1-terra",
@@ -257,7 +274,7 @@
      "seconds": 201.4,
      "tokens_in": 345454,
      "tokens_out": 8702,
-     "place": 15,
+     "place": 16,
      "likes": 0,
      "dislikes": 0,
      "bytes": 19389,
@@ -274,11 +291,28 @@
      "seconds": 760.2,
      "tokens_in": null,
      "tokens_out": null,
-     "place": 16,
+     "place": 17,
      "likes": 0,
      "dislikes": 0,
      "bytes": 549435,
      "thumb": "thumbs/21.jpg"
+    },
+    {
+     "id": 22,
+     "path": "games/22/index.html",
+     "model": "qwen/qwen3.8-27b",
+     "harness": "pi",
+     "run": 12,
+     "date": "2026-12-04",
+     "status": "done",
+     "seconds": 230.4,
+     "tokens_in": null,
+     "tokens_out": null,
+     "place": 18,
+     "likes": 0,
+     "dislikes": 0,
+     "bytes": 559583,
+     "thumb": "thumbs/22.jpg"
     }
    ]
   }

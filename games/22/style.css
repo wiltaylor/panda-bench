@@ -1,0 +1,79 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #8fc7ee;
+  font-family: system-ui, -apple-system, sans-serif;
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-user-select: none; user-select: none;
+}
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+#crosshair { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; transform: translate(-50%, -50%); }
+#crosshair::before, #crosshair::after {
+  content: ''; position: absolute;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
+}
+#crosshair::before { left: 8px; top: 0; width: 2px; height: 18px; }
+#crosshair::after { left: 0; top: 8px; width: 18px; height: 2px; }
+
+#health { position: absolute; left: 12px; bottom: 12px; font-size: 24px; letter-spacing: 2px; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7); }
+#health .off { opacity: 0.22; }
+#score { position: absolute; right: 12px; top: 10px; color: #fff; font-size: 14px; font-weight: 600; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+
+#hotbar { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; gap: 6px; pointer-events: auto; }
+.slot {
+  width: 52px; height: 52px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 27px;
+}
+.slot.sel { border-color: #ffd83d; background: rgba(70, 70, 70, 0.6); }
+
+#flash { position: fixed; inset: 0; background: #ff2222; opacity: 0; pointer-events: none; z-index: 8; transition: opacity 0.5s; }
+
+#touchui { position: fixed; inset: 0; pointer-events: none; z-index: 6; }
+#touchui.hidden { display: none; }
+#joyzone { position: absolute; left: 0; bottom: 0; width: 46%; height: 52%; pointer-events: auto; }
+#joybase {
+  position: absolute; left: 34px; bottom: 40px;
+  width: 130px; height: 130px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+}
+#joystick {
+  position: absolute; left: 50%; top: 50%;
+  width: 56px; height: 56px; margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+}
+#btns { position: absolute; right: 18px; bottom: 30px; display: flex; flex-direction: column; gap: 16px; pointer-events: auto; }
+#btns button {
+  width: 76px; height: 76px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff; font-size: 13px; font-weight: 700;
+}
+#btnjump { background: rgba(70, 110, 200, 0.55); }
+#btnuse { background: rgba(220, 90, 40, 0.55); }
+#btnplace { background: rgba(70, 140, 90, 0.55); }
+
+.overlay-box {
+  position: fixed; inset: 0; z-index: 10;
+  background: rgba(10, 20, 30, 0.78);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: #fff; text-align: center; padding: 20px;
+}
+.overlay-box.hidden { display: none; }
+.overlay-box h1 { font-size: 34px; margin-bottom: 14px; }
+.overlay-box p { max-width: 620px; margin: 6px 0; font-size: 15px; line-height: 1.55; color: #e8e8e8; }
+.overlay-box button {
+  margin-top: 24px; font-size: 20px;
+  padding: 14px 40px; border-radius: 10px; border: none;
+  background: #ffd83d; font-weight: 800; cursor: pointer;
+}

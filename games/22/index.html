@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Panda Pineapple Panic</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud">
+  <div id="crosshair"></div>
+  <div id="health"></div>
+  <div id="score"></div>
+  <div id="hotbar"></div>
+</div>
+
+<div id="touchui" class="hidden">
+  <div id="joyzone"><div id="joybase"><div id="joystick"></div></div></div>
+  <div id="btns">
+    <button id="btnjump">JUMP</button>
+    <button id="btnuse">USE</button>
+    <button id="btnplace">PLACE</button>
+  </div>
+</div>
+
+<div id="flash"></div>
+
+<div id="overlay" class="overlay-box">
+  <h1>🐼 Panda Pineapple Panic 🍍</h1>
+  <div class="panel">
+    <p>Pandas roam this voxel world and throw pineapples at you. Break and place blocks to build walls, swing your sword, and stay in one piece.</p>
+    <p id="help-desk">Desktop: <b>click</b> to lock the mouse · <b>WASD</b> move · <b>Space</b> jump · <b>left click</b> use / break (hold) · <b>right click</b> place · <b>wheel or 1-5</b> switch item</p>
+    <p id="help-touch">Mobile: <b>drag the right side</b> to look · <b>left joystick</b> to move · hold <b>USE</b> to break / attack, tap <b>PLACE</b> · tap the hotbar to pick an item</p>
+  </div>
+  <button id="startbtn">START</button>
+</div>
+
+<div id="over" class="overlay-box hidden">
+  <h1>You got pineapple'd! 🍍</h1>
+  <p id="overstats"></p>
+  <button id="restartbtn">PLAY AGAIN</button>
+</div>
+
+<script src="game.bundle.js"></script>
+</body>
+</html>
