@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#6fa8dc">
+  <title>Panda Craft: Pineapple Panic</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="vignette"></div>
+    <div id="water-tint"></div>
+    <div id="crosshair"></div>
+
+    <div id="hud-top">
+      <div id="status">
+        <div id="hearts" aria-label="Health"></div>
+        <div id="stats">
+          <span id="stat-wave">Wave 1</span>
+          <span id="stat-pandas">Pandas 0</span>
+          <span id="stat-score">Score 0</span>
+        </div>
+      </div>
+      <div id="hud-buttons">
+        <button id="btn-bag" class="hud-btn" type="button" aria-label="Backpack" title="Backpack (E)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h6v2h3v12H2V3h3zm1 2v1h4V3z" fill="currentColor"/></svg>
+        </button>
+        <button id="btn-full" class="hud-btn" type="button" aria-label="Full screen" title="Full screen">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v2H4v3H2zm7 0h5v5h-2V4H9zM2 9h2v3h3v2H2zm10 3V9h2v5H9v-2z" fill="currentColor"/></svg>
+        </button>
+        <button id="btn-pause" class="hud-btn" type="button" aria-label="Pause" title="Pause (Esc)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zm6 0h4v12H9z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="banner"><div id="banner-title"></div><div id="banner-sub"></div></div>
+    <div id="toast"></div>
+    <div id="item-name"></div>
+    <div id="hotbar"></div>
+    <div id="lock-hint">Click to capture the mouse</div>
+
+    <div id="touch-ui">
+      <div id="joy-zone"><div id="joy-base"><div id="joy-knob"></div></div></div>
+      <button id="btn-place" class="tbtn" type="button">PLACE</button>
+      <button id="btn-break" class="tbtn" type="button">BREAK</button>
+      <button id="btn-jump" class="tbtn" type="button">JUMP</button>
+    </div>
+  </div>
+
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <h1 class="title">PANDA CRAFT</h1>
+      <p class="subtitle">Pineapple Panic</p>
+      <p class="tagline">The pandas are throwing pineapples at you. Build, dig and fight back.</p>
+      <div class="menu-buttons">
+        <button id="btn-play" class="mc-btn" type="button" data-mode="start">Play</button>
+        <button id="btn-restart" class="mc-btn" type="button">New World</button>
+      </div>
+      <div class="settings">
+        <label>Look sensitivity <input id="set-sens" type="range" min="0.3" max="2.5" step="0.1" value="1"></label>
+        <label>Sound volume <input id="set-vol" type="range" min="0" max="1" step="0.05" value="0.6"></label>
+        <label class="touch-only"><input id="set-autojump" type="checkbox" checked> Auto-jump</label>
+      </div>
+      <div class="help">
+        <div class="help-col desktop-only">
+          <h3>Desktop</h3>
+          <ul>
+            <li><b>Mouse</b> look around</li>
+            <li><b>W A S D</b> move, <b>Space</b> jump, <b>Shift</b> sprint</li>
+            <li><b>Left click</b> (hold) break blocks, hit pandas</li>
+            <li><b>Right click</b> place block, shoot, throw</li>
+            <li><b>1-9</b> or wheel choose item, <b>E</b> backpack</li>
+            <li><b>F</b> fly, <b>Esc</b> pause</li>
+          </ul>
+        </div>
+        <div class="help-col touch-only">
+          <h3>Mobile</h3>
+          <ul>
+            <li><b>Left stick</b> move, push fully to sprint</li>
+            <li><b>Drag</b> the screen to look around</li>
+            <li><b>BREAK</b> (hold) break blocks, hit pandas</li>
+            <li><b>PLACE</b> place block, shoot, throw</li>
+            <li><b>JUMP</b> jump (auto-jump is on)</li>
+            <li>Tap the hotbar to choose an item</li>
+          </ul>
+        </div>
+        <div class="help-col">
+          <h3>Tools</h3>
+          <ul>
+            <li><b>Sword</b> hits hardest, <b>Bow</b> shoots from far</li>
+            <li><b>Shield</b> blocks pineapples from the front</li>
+            <li><b>Pineapples</b> can be thrown back</li>
+            <li><b>Pickaxe, Axe, Shovel</b> dig faster</li>
+            <li>Walls and a roof keep pandas out</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="inventory" class="overlay hidden">
+    <div class="panel small">
+      <h2>Backpack</h2>
+      <p class="hint">Tap an item to put it in the hotbar. Blocks you break are collected here.</p>
+      <div id="bag-grid"></div>
+      <button id="btn-bag-close" class="mc-btn" type="button">Close</button>
+    </div>
+  </div>
+
+  <div id="death" class="overlay hidden">
+    <div class="panel small">
+      <h2 class="death-title">Pineapple'd!</h2>
+      <p id="death-stats"></p>
+      <div class="menu-buttons">
+        <button id="btn-respawn" class="mc-btn" type="button">Respawn</button>
+        <button id="btn-new" class="mc-btn" type="button">New World</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="fatal" class="overlay hidden">
+    <div class="panel small">
+      <h2>Cannot start</h2>
+      <p id="fatal-text"></p>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
