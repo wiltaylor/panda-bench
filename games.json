@@ -9,21 +9,21 @@
    "ranked": 19,
    "games": [
     {
-     "id": 26,
-     "path": "games/26/index.html",
+     "id": 27,
+     "path": "games/27/index.html",
      "model": "minimax/minimax-m4",
      "harness": "pi",
-     "run": 15,
+     "run": 16,
      "date": "2026-12-06",
-     "status": "timeout",
-     "seconds": 3601.5,
+     "status": "done",
+     "seconds": 3352.5,
      "tokens_in": null,
      "tokens_out": null,
      "place": 1,
      "likes": 0,
      "dislikes": 0,
-     "bytes": 100381,
-     "thumb": "thumbs/26.jpg"
+     "bytes": 170877,
+     "thumb": "thumbs/27.jpg"
     },
     {
      "id": 16,

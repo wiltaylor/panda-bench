@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1b2a1f">
+<title>Panda Pineapple Craft</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="water"></div>
+<div id="vignette"></div>
+
+<div id="hud" class="hidden">
+  <div id="topleft">
+    <div id="hearts"></div>
+    <div id="stats"></div>
+  </div>
+  <div id="topright">
+    <button id="btn-bag" class="iconbtn" aria-label="Backpack and crafting" title="Backpack and crafting (E)">
+      <svg viewBox="0 0 24 24"><path d="M8 6V5a4 4 0 0 1 8 0v1h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2zm2 0h4V5a2 2 0 0 0-4 0v1zm-1 6v2h6v-2H9z"/></svg>
+    </button>
+    <button id="btn-sound" class="iconbtn" aria-label="Sound" title="Sound (M)">
+      <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4 4 0 0 0-2-3.5v7a4 4 0 0 0 2-3.5zM14 3.3v2.1a7 7 0 0 1 0 13.2v2.1a9 9 0 0 0 0-17.4z"/></svg>
+    </button>
+    <button id="btn-pause" class="iconbtn" aria-label="Pause" title="Pause (Esc)">
+      <svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+    </button>
+  </div>
+  <div id="crosshair"></div>
+  <div id="charge"><i></i></div>
+  <div id="status"></div>
+  <div id="banner"></div>
+  <div id="toasts"></div>
+  <div id="itemname"></div>
+  <div id="hotbar"></div>
+</div>
+
+<div id="touch" class="hidden">
+  <div id="joy-base"><div id="joy-knob"></div></div>
+  <button id="t-use" class="tbtn" aria-label="Place or use">
+    <svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.5 8 12 11.7 5.5 8 12 4.3zM5 9.8l6 3.4v6.5l-6-3.3V9.8zm8 9.9v-6.5l6-3.4v6.6l-6 3.3z"/></svg>
+    <span>PLACE / USE</span>
+  </button>
+  <button id="t-mine" class="tbtn" aria-label="Break or attack">
+    <svg viewBox="0 0 24 24"><path d="M14.5 3.5 20.5 9.5 18 12l-1.6-1.6-9.9 9.9a1.5 1.5 0 0 1-2.1 0l-.7-.7a1.5 1.5 0 0 1 0-2.1l9.9-9.9L12 6l2.5-2.5z"/></svg>
+    <span>MINE / HIT</span>
+  </button>
+  <button id="t-jump" class="tbtn" aria-label="Jump">
+    <svg viewBox="0 0 24 24"><path d="M12 4 4 13h5v7h6v-7h5z"/></svg>
+    <span>JUMP</span>
+  </button>
+</div>
+
+<div id="menu" class="overlay">
+  <div class="card">
+    <h1>Panda Pineapple Craft</h1>
+    <p class="tag">Dig, build and craft. Pandas throw pineapples at you. Throw them back.</p>
+    <div class="controls">
+      <div>
+        <h3>Desktop</h3>
+        <ul>
+          <li><b>W A S D</b> move, <b>Space</b> jump, <b>Shift</b> sprint</li>
+          <li><b>Mouse</b> look around</li>
+          <li><b>Left click</b> break blocks, hit pandas</li>
+          <li><b>Right click</b> place a block, raise the shield, draw the bow, throw a pineapple</li>
+          <li><b>1-9</b> or <b>wheel</b> pick a slot, <b>E</b> backpack and crafting</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Touch</h3>
+        <ul>
+          <li><b>Left thumb</b> joystick to move</li>
+          <li><b>Right thumb</b> drag to look</li>
+          <li><b>MINE / HIT</b> break blocks and hit pandas</li>
+          <li><b>PLACE / USE</b> place blocks and use tools</li>
+          <li><b>JUMP</b>, or hold a finger on the world to mine</li>
+        </ul>
+      </div>
+    </div>
+    <button id="btn-play" class="big">Play</button>
+    <p id="menu-note" class="note"></p>
+  </div>
+</div>
+
+<div id="pause" class="overlay hidden">
+  <div class="card">
+    <h2>Paused</h2>
+    <label class="row">Look sensitivity <input id="opt-sens" type="range" min="0.3" max="2.5" step="0.1" value="1"></label>
+    <label class="row"><input id="opt-sound" type="checkbox" checked> Sound</label>
+    <div class="buttons">
+      <button id="btn-resume" class="big">Resume</button>
+      <button id="btn-newworld">New world</button>
+    </div>
+    <p class="note">Tip: raise the shield just before a pineapple lands to parry it back at the panda.</p>
+  </div>
+</div>
+
+<div id="bag" class="overlay hidden">
+  <div class="card wide">
+    <div class="panel-head">
+      <h2>Backpack and crafting</h2>
+      <button id="bag-close" class="big small">Close</button>
+    </div>
+    <div class="bag-cols">
+      <section>
+        <h3>Backpack <small>Tap an item, then a hotbar slot</small></h3>
+        <div id="inv-grid" class="grid"></div>
+        <h3>Hotbar</h3>
+        <div id="inv-hotbar" class="grid"></div>
+      </section>
+      <section>
+        <h3>Crafting</h3>
+        <div id="recipes"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="dead" class="overlay hidden">
+  <div class="card">
+    <h2>Pineappled!</h2>
+    <p id="dead-text">The pandas got you. Respawning...</p>
+  </div>
+</div>
+
+<div id="error" class="overlay hidden"><div class="card"><h2>Something went wrong</h2><p id="error-text"></p></div></div>
+
+<script src="game.js"></script>
+</body>
+</html>
