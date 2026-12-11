@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"
+  />
+  <title>Panda Panic!</title>
+  <style>
+    @font-face {
+      font-family: Jersey;
+      src: url(jersey.woff2);
+    }
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      touch-action: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background: #71d7fa;
+      color: white;
+      margin: 0;
+      overflow: hidden;
+      font:
+        24px Jersey,
+        sans-serif;
+      --ink: #192235;
+      --gold: #ffcf37;
+      text-shadow: 0 2px #11192b;
+    }
+    canvas {
+      display: block;
+      image-rendering: pixelated;
+    }
+    #hud {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+    button,
+    .box {
+      border: 3px solid var(--ink);
+      border-radius: 10px;
+      background: #26354aee;
+      box-shadow:
+        inset 0 3px #ffffff35,
+        inset 0 -4px #11182e77,
+        0 4px #18223566;
+      color: white;
+      font: inherit;
+      text-shadow: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 49px;
+      padding: 0 11px;
+    }
+    button {
+      cursor: pointer;
+      pointer-events: auto;
+      min-width: 49px;
+    }
+    button:hover {
+      background-color: #42546a;
+    }
+    button:active,
+    .down {
+      transform: translateY(2px);
+      filter: brightness(1.2);
+    }
+    header,
+    #stats,
+    #menu,
+    nav,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    header {
+      position: absolute;
+      left: 2%;
+      right: 2%;
+      top: 21px;
+      justify-content: space-between;
+    }
+    #life {
+      gap: 4px;
+    }
+    #life canvas {
+      width: 29px;
+    }
+    #score {
+      font-size: 29px;
+      min-width: 82px;
+    }
+    #score canvas {
+      width: 25px;
+    }
+    h1 {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      font: 64px/0.9 Jersey;
+      margin: 0;
+      white-space: nowrap;
+      -webkit-text-stroke: 7px var(--ink);
+      paint-order: stroke fill;
+      text-shadow:
+        0 5px var(--ink),
+        0 7px #19223555;
+    }
+    em {
+      color: var(--gold);
+      font-style: normal;
+    }
+    #cross {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(1px 1px 1px #111);
+    }
+    #bottom {
+      position: absolute;
+      bottom: 19px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+    }
+    nav {
+      justify-content: center;
+      gap: 5px;
+      background: #172238;
+      border: 4px solid #172238;
+      box-shadow: 0 4px #10182ab0;
+      border-radius: 12px;
+      width: max-content;
+      margin: auto;
+    }
+    nav button {
+      position: relative;
+      width: 74px;
+      height: 70px;
+      border: 2px solid #77869a;
+      background: #3b4b61;
+      border-radius: 6px;
+      padding: 0;
+    }
+    nav canvas {
+      width: 54px;
+    }
+    nav small {
+      position: absolute;
+      top: 0;
+      left: 5px;
+      font-size: 18px;
+    }
+    .selected,
+    #resume {
+      background: #ffc330;
+      color: #20253a;
+      text-shadow: none;
+      box-shadow:
+        inset 0 -5px #e48717,
+        inset 0 4px #fff79a;
+      border-color: #fff7af;
+    }
+    .selected {
+      transform: translateY(-5px);
+      outline: 3px solid #151f34;
+    }
+    #label,
+    #toast {
+      display: inline-block;
+      background: #111d30bd;
+      padding: 3px 13px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      letter-spacing: 0.4px;
+    }
+    #toast {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 21%;
+      white-space: nowrap;
+    }
+    #toast:empty {
+      display: none;
+    }
+    footer {
+      white-space: nowrap;
+      margin-top: 17px;
+      font-size: 20px;
+      gap: 16px;
+      text-shadow: 1px 2px 2px #000;
+    }
+    kbd {
+      font: 17px Jersey;
+      border: 1px solid #ffffffaa;
+      background: #172438cd;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    #shade {
+      position: fixed;
+      inset: 0;
+      background: #101e3a88;
+      display: grid;
+      place-items: center;
+    }
+    article.box {
+      height: auto;
+      max-height: 96dvh;
+      overflow: auto;
+      display: block;
+      padding: 22px;
+      text-align: center;
+      width: min(410px, 94vw);
+      background: #23334a;
+    }
+    h2 {
+      margin: 0;
+      font-size: 42px;
+      color: var(--gold);
+    }
+    p {
+      margin: 12px auto;
+      line-height: 1.05;
+    }
+    .row {
+      justify-content: center;
+    }
+    #resume {
+      font-size: 29px;
+    }
+    [hidden],
+    .touchOnly {
+      display: none !important;
+    }
+    .touch .touchOnly {
+      display: flex !important;
+    }
+    .touch footer,
+    .touch small {
+      display: none;
+    }
+    #stick {
+      position: absolute;
+      left: 5%;
+      bottom: 11%;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: #18213866;
+      border: 3px solid #fffa;
+      pointer-events: auto;
+      align-items: center;
+      justify-content: center;
+    }
+    #knob {
+      width: 46px;
+      height: 46px;
+      background: #fffd;
+      border-radius: 50%;
+    }
+    #actions {
+      position: absolute;
+      right: 3%;
+      bottom: 11%;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    #actions button {
+      border-radius: 50%;
+      height: 62px;
+      width: 62px;
+      background: #22344ccc;
+    }
+    #actions #use {
+      width: 76px;
+      height: 76px;
+      background: #f9ac20;
+    }
+    .touch nav button {
+      width: min(12vw, 56px);
+      height: min(12vw, 55px);
+      min-width: 0;
+    }
+    .touch nav canvas {
+      width: 85%;
+    }
+    .touch #bottom {
+      bottom: 9px;
+    }
+    .touch #stick,
+    .touch #actions {
+      bottom: max(19%, 95px);
+    }
+    @media (max-width: 850px), (max-height: 520px) {
+      header {
+        top: 10px;
+      }
+      h1 {
+        font-size: 39px;
+        -webkit-text-stroke-width: 5px;
+      }
+      header .box,
+      header button {
+        height: 38px;
+        padding: 0 6px;
+        min-width: 36px;
+      }
+      #life canvas {
+        width: 19px;
+      }
+      #life,
+      #menu,
+      #stats {
+        gap: 3px;
+      }
+      #score {
+        font-size: 22px;
+        min-width: 53px;
+      }
+      #score canvas {
+        width: 18px;
+      }
+      footer {
+        font-size: 16px;
+        gap: 6px;
+      }
+      article.box {
+        font-size: 20px;
+        padding: 12px;
+      }
+    }
+    @media (max-width: 600px) {
+      h1 {
+        top: 51px;
+        font-size: 36px;
+      }
+      #actions {
+        flex-direction: column-reverse;
+      }
+      #actions button {
+        height: 53px;
+        width: 53px;
+      }
+      footer {
+        display: none;
+      }
+    }
+  </style>
+  <body>
+    <div id="hud">
+      <header>
+        <div id="stats">
+          <div class="box" id="life"></div>
+          <div class="box" id="score"><span id="count">0</span></div>
+        </div>
+        <h1>PANDA <em>PANIC!</em></h1>
+        <div id="menu">
+          <button id="help" aria-label="Controls">?</button
+          ><button id="pause" aria-label="Pause">
+            <svg width="20" height="22" fill="white">
+              <path d="M2 2h6v18H2zM12 2h6v18h-6z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <svg width="26" height="26" id="cross">
+        <path d="M13 2v22M2 13h22" stroke="#152236" stroke-width="6" />
+        <path d="M13 2v22M2 13h22" stroke="white" stroke-width="3" />
+      </svg>
+      <div id="toast"></div>
+      <div class="touchOnly" id="stick"><div id="knob"></div></div>
+      <div class="touchOnly" id="actions">
+        <button id="jump">Jump</button><button id="use">Hit</button>
+      </div>
+      <div id="bottom">
+        <div id="label">Hammer</div>
+        <nav></nav>
+        <footer>
+          <span><kbd>WASD</kbd> Move</span><span><kbd>Space</kbd> Jump</span
+          ><span><kbd>LMB</kbd> Use</span><span><kbd>RMB</kbd> Place</span
+          ><span><kbd>1-5</kbd> Select</span>
+        </footer>
+      </div>
+    </div>
+    <div id="shade" hidden>
+      <article class="box">
+        <h2></h2>
+        <p id="guide"></p>
+        <p>
+          Hammer blocks to break them or bonk nearby pandas. Select a block to
+          build. Hold the shield to reflect fruit.
+        </p>
+        <p>
+          Score a pineapple for each reflection or panda knocked out. Every five
+          points restores a heart.
+        </p>
+        <div class="row">
+          <button id="restart">Restart</button
+          ><button id="resume">Resume</button>
+        </div>
+      </article>
+    </div>
+    <script src="game.js"></script>
+  </body>
+</html>
